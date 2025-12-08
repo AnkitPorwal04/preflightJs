@@ -1,0 +1,78 @@
+{
+  "build": {
+    "command": "npm run build",
+    "cwd": ".",
+    "artifactDir": "dist"
+  },
+  "requiredEnv": [
+    "API_URL",
+    "SENTRY_DSN"
+  ],
+  "apiContracts": [
+    {
+      "id": "public-api",
+      "baselinePath": "./contracts/public-api.baseline.json",
+      "candidatePath": "./contracts/public-api.latest.json",
+      "failOnAdditions": false
+    }
+  ],
+  "bundleGuard": {
+    "artifactGlob": "dist/**/*.{js,css}",
+    "maxBytes": 500000,
+    "baselineBytesFile": "./.preflight/bundle-baseline.json",
+    "maxGrowthPercent": 10
+  },
+  "componentRendering": {
+    "baseUrl": "https://preprod.example.com",
+    "routes": [
+      "/",
+      "/login",
+      "/dashboard"
+    ],
+    "waitFor": 2000,
+    "screenshotDir": "./.preflight/screenshots"
+  },
+  "uiRegression": {
+    "baselineDir": "./.preflight/baseline",
+    "candidateDir": "./.preflight/candidate",
+    "diffDir": "./.preflight/diff",
+    "threshold": 0.1
+  },
+  "runtimeConsole": {
+    "baseUrl": "https://preprod.example.com",
+    "routes": [
+      "/",
+      "/settings"
+    ],
+    "allowWarnings": false
+  },
+  "lighthouse": {
+    "url": "https://preprod.example.com",
+    "thresholds": {
+      "performance": 0.8,
+      "accessibility": 0.9,
+      "seo": 0.9,
+      "best-practices": 0.9
+    }
+  },
+  "accessibility": {
+    "baseUrl": "https://preprod.example.com",
+    "routes": [
+      "/",
+      "/checkout"
+    ],
+    "allowedImpactLevels": [
+      "minor",
+      "moderate"
+    ]
+  },
+  "reporter": {
+    "markdown": {
+      "output": "./.preflight/report.md"
+    },
+    "json": {
+      "output": "./.preflight/report.json"
+    }
+  }
+}
+
